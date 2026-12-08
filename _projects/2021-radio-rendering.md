@@ -19,7 +19,7 @@ imagealt: Line drawing of the final bridge truss with its two tube sizes labelle
 
 ## 2. Initial sketches
 
-![All of the bridge options](images/image1.png)
+image: /assets/images/image1.jpg 
 
 I chose **Option A** because pushed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are compressed, and a tensile bar cannot buckle.
 
@@ -27,7 +27,7 @@ I chose **Option A** because pushed bars can buckle (bend sideways and collapse)
 
 ## 3. Dimensioned drawing
 
-![bridge dimentions](images/image2.png)
+image: /assets/images/image2.jpg 
 
 - Dimensions in mm.
 - 6 panels × 2.0 m = 12.0 m span; height 2.5 m.
@@ -37,7 +37,7 @@ I chose **Option A** because pushed bars can buckle (bend sideways and collapse)
 
 ## 4. Free-body diagram
 
-![FBD](images/image3.png)
+image: /assets/images/image3.jpg 
 
 By symmetry each support takes half:
 
@@ -110,7 +110,7 @@ Worst tensile bar = 8.21 kN  →  needs 2 × 8.21 = 16.4 kN
 Area needed ≥ 16414 N / 276 MPa = 59 mm²
 ```
 
-→ **25.4 × 1.6 mm tube**, area = 120 mm² ✅
+→ **25.4 × 1.6 mm tube**, area = 120 mm² 
 
 ### Tube for compressed bars
 
@@ -119,7 +119,7 @@ Combine the biggest push (9.24 kN) with the longest bar (3.2 m):
 I needed ≥ 2 × 9240 × 3202² / (π² × 69 000) = 278,225 mm⁴
 ```
 
-→ **73 × 2 mm tube**, I = 281,326 mm⁴ ✅
+→ **73 × 2 mm tube**, I = 281,326 mm⁴ 
 
 The tightest bar is the sloped end bar: P = 18.7 kN against 8.20 kN, so the safety factor is **2.28**.
 
