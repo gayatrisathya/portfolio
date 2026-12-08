@@ -51,7 +51,8 @@ Ax = 0   (no sideways load)
 ## 5. Force in every bar
 ### Calculator spreadsheet
 
-All the numbers on this page can be checked with the spreadsheet calculator: [Truss-Calculator.xlsx]({{ "/assets/Truss-Calculator.xlsx" | relative_url }})
+All the numbers on this page can be checked with the spreadsheet calculator: https://docs.google.com/spreadsheets/d/1fkba_G2yRhCXPwgIssBlDGoFCRX7nVlK/edit?usp=sharing&ouid=117207939373022005049&rtpof=true&sd=true
+
 
 
 - Change the yellow cells (span, height, load, tube sizes) and every bar force, safety factor, sag and mass updates automatically.
