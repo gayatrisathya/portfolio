@@ -1,18 +1,17 @@
 ---
 layout: project
-title:  Ithaca Pedestrian Bridge Truss
-description: The Ithaca community is planning to construct a lightweight pedestrian bridge across a narrow gorge. The bridge must support pedestrians safely while minimizing the amount of material used in its construction. technologies:
-
-featured: true  # change to true to always show this project on your home page
-image: /assets/images/radio-machine.jpg
-imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
+title: Ithaca Pedestrian Bridge Truss
+description: A lightweight 12 m aluminium truss footbridge designed to carry 30 kN of pedestrians with a safety factor of 2 while using as little material as possible.
+technologies: [Statics, Method of joints, Unit-load method, Exel]
+featured: true
+image: /assets/images/final.svg
+imagealt: Line drawing of the final bridge truss with its two tube sizes labelled
 ---
-
 
 ## 1. Summary and objectives
 
 - **Goal:** a light truss that spans 12 m, holds 30 kN of people with a safety factor of 2, and sags no more than 25 mm.
-- **Method:** the load is split between the two trusses (15 kN each). I found the force in every bar by balancing forces at each joint. Then I chose one tube for all pulled bars and one for all pushed bars, each sized for the worst bar in its group.
+- **Method:** the load is split between the two trusses (15 kN each). I found the force in every bar by balancing forces at each joint. Then I chose one tube for all tensile bars and one for all pushed bars, each sized for the worst bar in its group.
 - **Result:** two aluminium tube sizes, 25.4 × 1.6 mm and 73 × 2 mm, giving 72.0 kg for both trusses.
 
 
@@ -21,7 +20,8 @@ imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tub
 ## 2. Initial sketches
 
 ![All of the bridge options](images/image1.png)
-I chose **Option A** because pushed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are pulled, and a pulled bar cannot buckle.
+
+I chose **Option A** because pushed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are compressed, and a tensile bar cannot buckle.
 
 ---
 
@@ -38,6 +38,7 @@ I chose **Option A** because pushed bars can buckle (bend sideways and collapse)
 ## 4. Free-body diagram
 
 ![FBD](images/image3.png)
+
 By symmetry each support takes half:
 
 ```
@@ -55,13 +56,13 @@ All the numbers on this page can be checked with the spreadsheet calculator: [Tr
 - Change the yellow cells (span, height, load, tube sizes) and every bar force, safety factor, sag and mass updates automatically.
 - The **Bars** tab shows the force, safety factor, sag share and mass of every bar.
 
-At every joint, forces must balance up–down and left–right. Assume each unknown bar is pulled; a negative answer means it is pushed. Using only the people load:
+At every joint, forces must balance up–down and left–right. Assume each unknown bar is in tension; a negative answer means it is compression. Using only the people load:
 
 ```
-Joint L0, up–down:     7.50 − 1.25 + F(L0U1)(0.781) = 0   →  F(L0U1) = −8.00 kN  (pushed)
-Joint L0, left–right:  F(L0L1) + (−8.00)(0.625) = 0        →  F(L0L1) = +5.00 kN  (pulled)
-Joint L1, up–down:     F(L1U1) − 2.50 = 0                   →  F(L1U1) = +2.50 kN  (pulled)
-Joint U1, up–down:     8.00(0.781) − 2.50 − F(U1L2)(0.781) = 0  →  F(U1L2) = +4.80 kN  (pulled)
+Joint L0, up–down:     7.50 − 1.25 + F(L0U1)(0.781) = 0   →  F(L0U1) = −8.00 kN  (compression)
+Joint L0, left–right:  F(L0L1) + (−8.00)(0.625) = 0        →  F(L0L1) = +5.00 kN  (tension)
+Joint L1, up–down:     F(L1U1) − 2.50 = 0                   →  F(L1U1) = +2.50 kN  (tension)
+Joint U1, up–down:     8.00(0.781) − 2.50 − F(U1L2)(0.781) = 0  →  F(U1L2) = +4.80 kN  (tension)
 ```
 
 Repeating this joint by joint gives every bar; the right half mirrors the left. The last column adds the bars' own weight (about +2%).
@@ -100,18 +101,18 @@ Repeating this joint by joint gives every bar; the right half mirrors the left. 
 - Density = 2 700 kg/m³
 - Light and does not rust. Round tubes are equally strong in every direction, so there is no weak side to buckle toward.
 
-**Safety factor = what the bar can hold ÷ the force in it.** Pulled bars can hold *yield strength × area*. Pushed bars can hold the *buckling load P = π²EI/L²*.
+**Safety factor = what the bar can hold ÷ the force in it.** 'Tension mode' bars can hold *yield strength × area*. 'Compression Mode' bars can hold the *buckling load P = π²EI/L²*.
 
-### Tube for pulled bars
+### Tube for tensile bars
 
 ```
-Worst pulled bar = 8.21 kN  →  needs 2 × 8.21 = 16.4 kN
+Worst tensile bar = 8.21 kN  →  needs 2 × 8.21 = 16.4 kN
 Area needed ≥ 16414 N / 276 MPa = 59 mm²
 ```
 
 → **25.4 × 1.6 mm tube**, area = 120 mm² ✅
 
-### Tube for pushed bars
+### Tube for compressed bars
 
 ```
 Combine the biggest push (9.24 kN) with the longest bar (3.2 m):
@@ -156,7 +157,7 @@ The tightest bar is the sloped end bar: P = 18.7 kN against 8.20 kN, so the safe
 
 ```
 sag = Σ N·n·L / (A·E)
-    = 8.4 mm (pulled bars) + 3.5 mm (pushed bars)
+    = 8.4 mm (tensile bars) + 3.5 mm (compressed bars)
     = 11.9 mm  ≤ 25 mm  
 ```
 
@@ -194,8 +195,8 @@ Example, bar L2–L3: 8210 N × 0.8 × 2000 mm / (120 mm² × 69 000 MPa) = 1.59
 Mass = density × area × length
 
 ```
-Pulled bars:   29.8 m × 0.323 kg/m = 9.6 kg
-Pushed bars:   21.9 m × 1.204 kg/m = 26.4 kg
+Tensile bars:   29.8 m × 0.323 kg/m = 9.6 kg
+Compressed bars:   21.9 m × 1.204 kg/m = 26.4 kg
 One truss:     36.0 kg
 Both trusses:  2 × 36.0 = 72.0 kg
 ```
@@ -211,10 +212,10 @@ Both trusses:  2 × 36.0 = 72.0 kg
 |---|---|---|--:|--:|--:|
 | 1 | Steel, one tube size for every bar | 60.3×1.6 | 239.5 | 3.2 | 2.82 |
 | 2 | Aluminium, one tube size for every bar | 73×2 | 124.6 | 5.9 | 2.24 |
-| 3 | Aluminium, one tube for pulled bars and one for pushed bars | 25.4×1.6, 73×2 | 72.0 | 11.9 | 2.28 |
+| 3 | Aluminium, one tube for tensile bars and one for compressed bars | 25.4×1.6, 73×2 | 72.0 | 11.9 | 2.28 |
 
 - Switching to aluminium halved the weight.
-- Using a small tube for the pulled bars (they only need a little area) cut it nearly in half again.
+- Using a small tube for the tensile bars (they only need a little area) cut it nearly in half again.
 
 ### Other shapes checked with the same two-tube method (2.5 m tall)
 
@@ -238,14 +239,14 @@ Two shapes came out a little lighter. I kept **Option A with 6 panels** because:
 
 | Tag | Tube | Used for |
 |---|---|---|
-| A | 25.4 × 1.6 mm, aluminium 6061-T6 | All pulled bars |
-| B | 73 × 2 mm, aluminium 6061-T6 | All pushed bars |
+| A | 25.4 × 1.6 mm, aluminium 6061-T6 | All tensile bars |
+| B | 73 × 2 mm, aluminium 6061-T6 | All compressed bars |
 
 Two identical trusses, 2 m apart.
 
 **Recommendations**
-- Use bolt the joints rather than welding them together as the welding will weaken the aluminium.
-- Add cross-bars between the two trusses at the top joints so the pushed top bars can't bend sideways.
+- Use bolt for connencting joints rather than welding them together as the welding will weaken the aluminium.
+- Add cross-bars between the two trusses at the top joints so the compressed top bars can't bend sideways.
 - Re-check the design once the deck weight is known.
 - The long 25.4 mm diagonals are thin for their length; a slightly bigger tube would make them sturdier for a small weight increase.
 
