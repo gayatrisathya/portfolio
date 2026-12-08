@@ -4,7 +4,7 @@ title: Ithaca Pedestrian Bridge Truss
 description: A lightweight 12 m aluminium truss footbridge designed to carry 30 kN of pedestrians with a safety factor of 2 while using as little material as possible.
 technologies: [Statics, Method of joints, Unit-load method, Excel]
 featured: true
-image: /assets/images/final.svg
+image: /assets/images/image1.svg
 imagealt: Line drawing of the final bridge truss with its two tube sizes labelled
 ---
 
