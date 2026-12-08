@@ -2,7 +2,7 @@
 layout: project
 title: Ithaca Pedestrian Bridge Truss
 description: A lightweight 12 m aluminium truss footbridge designed to carry 30 kN of pedestrians with a safety factor of 2 while using as little material as possible.
-technologies: [Statics, Method of joints, Unit-load method, Exel]
+technologies: [Statics, Method of joints, Unit-load method, Excel]
 featured: true
 image: /assets/images/final.svg
 imagealt: Line drawing of the final bridge truss with its two tube sizes labelled
@@ -19,15 +19,15 @@ imagealt: Line drawing of the final bridge truss with its two tube sizes labelle
 
 ## 2. Initial sketches
 
-image: /assets/images/image1.jpg 
+![All of the bridge options]({{ "/assets/images/image1.jpg" | relative_url }})
 
-I chose **Option A** because pushed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are compressed, and a tensile bar cannot buckle.
+I chose **Option A** because compressed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are in tension, and a tensile bar cannot buckle.
 
 ---
 
 ## 3. Dimensioned drawing
 
-image: /assets/images/image2.jpg 
+![dimentions]({{ "/assets/images/image2.jpg" | relative_url }})
 
 - Dimensions in mm.
 - 6 panels × 2.0 m = 12.0 m span; height 2.5 m.
@@ -37,7 +37,7 @@ image: /assets/images/image2.jpg
 
 ## 4. Free-body diagram
 
-image: /assets/images/image3.jpg 
+![fbd]({{ "/assets/images/image3.jpg" | relative_url }})
 
 By symmetry each support takes half:
 
@@ -51,7 +51,8 @@ Ax = 0   (no sideways load)
 ## 5. Force in every bar
 ### Calculator spreadsheet
 
-All the numbers on this page can be checked with the spreadsheet calculator: [Truss-Calculator.xlsx](Truss-Calculator.xlsx)
+All the numbers on this page can be checked with the spreadsheet calculator: [Truss-Calculator.xlsx]({{ "/assets/Truss-Calculator.xlsx" | relative_url }})
+
 
 - Change the yellow cells (span, height, load, tube sizes) and every bar force, safety factor, sag and mass updates automatically.
 - The **Bars** tab shows the force, safety factor, sag share and mass of every bar.
@@ -101,7 +102,7 @@ Repeating this joint by joint gives every bar; the right half mirrors the left. 
 - Density = 2 700 kg/m³
 - Light and does not rust. Round tubes are equally strong in every direction, so there is no weak side to buckle toward.
 
-**Safety factor = what the bar can hold ÷ the force in it.** 'Tension mode' bars can hold *yield strength × area*. 'Compression Mode' bars can hold the *buckling load P = π²EI/L²*.
+**Safety factor = what the bar can hold ÷ the force in it.** Bars in tension can hold *yield strength × area*. Bars in compression can hold the *buckling load P = π²EI/L²*.
 
 ### Tube for tensile bars
 
@@ -235,7 +236,7 @@ Two shapes came out a little lighter. I kept **Option A with 6 panels** because:
 
 ## 10. Final design and recommendations
 
-![Final design](images/final.svg)
+![Final design]({{ "/assets/images/final.svg" | relative_url }})
 
 | Tag | Tube | Used for |
 |---|---|---|
