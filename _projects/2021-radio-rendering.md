@@ -150,7 +150,7 @@ The tightest bar is the sloped end bar: P = 18.7 kN against 8.20 kN, so the safe
 
 ---
 
-## 7. Sag (unit-load method)
+## 7. The Unit Load Method
 
 1. Use the real bar forces **N** from Section 5.
 2. Remove the loads and put a load of **1** at the midspan joint L3. Find the force **n** in each bar the same way (each support takes 0.5).
