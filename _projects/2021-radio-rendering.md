@@ -4,7 +4,7 @@ title:  Ithaca Pedestrian Bridge Truss
 description: The Ithaca community is planning to construct a lightweight pedestrian bridge across a narrow gorge. The bridge must support pedestrians safely while minimizing the amount of material used in its construction. technologies:
 
 featured: true  # change to true to always show this project on your home page
-image: /assets/images/radio-machine-cad.jpg
+image: /assets/images/radio-machine.jpg
 imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
 ---
 
@@ -20,14 +20,14 @@ imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tub
 
 ## 2. Initial sketches
 
-
+![All of the bridge options](images/image1.png)
 I chose **Option A** because pushed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are pulled, and a pulled bar cannot buckle.
 
 ---
 
 ## 3. Dimensioned drawing
 
-
+![bridge dimentions](images/image2.png)
 
 - Dimensions in mm.
 - 6 panels × 2.0 m = 12.0 m span; height 2.5 m.
@@ -37,7 +37,7 @@ I chose **Option A** because pushed bars can buckle (bend sideways and collapse)
 
 ## 4. Free-body diagram
 
-
+![FBD](images/image3.png)
 By symmetry each support takes half:
 
 ```
@@ -68,27 +68,27 @@ Repeating this joint by joint gives every bar; the right half mirrors the left. 
 
 | Bar | Type | Length (m) | People only (kN) | With self-weight (kN) | |
 |---|---|--:|--:|--:|---|
-| L0–L1 | Bottom bar | 2.00 | +5.00 | +5.12 | Pulled |
-| L1–L2 | Bottom bar | 2.00 | +5.00 | +5.12 | Pulled |
-| L2–L3 | Bottom bar | 2.00 | +8.00 | +8.21 | Pulled |
-| L3–L4 | Bottom bar | 2.00 | +8.00 | +8.21 | Pulled |
-| L4–L5 | Bottom bar | 2.00 | +5.00 | +5.12 | Pulled |
-| L5–L6 | Bottom bar | 2.00 | +5.00 | +5.12 | Pulled |
-| U1–U2 | Top bar | 2.00 | -8.00 | -8.21 | Pushed |
-| U2–U3 | Top bar | 2.00 | -9.00 | -9.24 | Pushed |
-| U3–U4 | Top bar | 2.00 | -9.00 | -9.24 | Pushed |
-| U4–U5 | Top bar | 2.00 | -8.00 | -8.21 | Pushed |
-| L0–U1 | Sloped end bar | 3.20 | -8.00 | -8.20 | Pushed |
-| L6–U5 | Sloped end bar | 3.20 | -8.00 | -8.20 | Pushed |
-| L1–U1 | Vertical | 2.50 | +2.50 | +2.51 | Pulled |
-| L2–U2 | Vertical | 2.50 | -1.25 | -1.33 | Pushed |
+| L0–L1 | Bottom bar | 2.00 | +5.00 | +5.12 | Tension |
+| L1–L2 | Bottom bar | 2.00 | +5.00 | +5.12 | Tension |
+| L2–L3 | Bottom bar | 2.00 | +8.00 | +8.21 | Tension |
+| L3–L4 | Bottom bar | 2.00 | +8.00 | +8.21 | Tension |
+| L4–L5 | Bottom bar | 2.00 | +5.00 | +5.12 | Tension |
+| L5–L6 | Bottom bar | 2.00 | +5.00 | +5.12 | Tension |
+| U1–U2 | Top bar | 2.00 | -8.00 | -8.21 | Compression |
+| U2–U3 | Top bar | 2.00 | -9.00 | -9.24 | Compression |
+| U3–U4 | Top bar | 2.00 | -9.00 | -9.24 | Compression |
+| U4–U5 | Top bar | 2.00 | -8.00 | -8.21 | Compression |
+| L0–U1 | Sloped end bar | 3.20 | -8.00 | -8.20 | Compression |
+| L6–U5 | Sloped end bar | 3.20 | -8.00 | -8.20 | Compression |
+| L1–U1 | Vertical | 2.50 | +2.50 | +2.51 | Tension |
+| L2–U2 | Vertical | 2.50 | -1.25 | -1.33 | Compression |
 | L3–U3 | Vertical | 2.50 | +0.00 | -0.04 | No force |
-| L4–U4 | Vertical | 2.50 | -1.25 | -1.33 | Pushed |
-| L5–U5 | Vertical | 2.50 | +2.50 | +2.51 | Pulled |
-| U1–L2 | Diagonal | 3.20 | +4.80 | +4.94 | Pulled |
-| U2–L3 | Diagonal | 3.20 | +1.60 | +1.65 | Pulled |
-| L3–U4 | Diagonal | 3.20 | +1.60 | +1.65 | Pulled |
-| L4–U5 | Diagonal | 3.20 | +4.80 | +4.94 | Pulled |
+| L4–U4 | Vertical | 2.50 | -1.25 | -1.33 | Compression |
+| L5–U5 | Vertical | 2.50 | +2.50 | +2.51 | Tension |
+| U1–L2 | Diagonal | 3.20 | +4.80 | +4.94 | Tension |
+| U2–L3 | Diagonal | 3.20 | +1.60 | +1.65 | Tension |
+| L3–U4 | Diagonal | 3.20 | +1.60 | +1.65 | Tension |
+| L4–U5 | Diagonal | 3.20 | +4.80 | +4.94 | Tension |
 
 ---
 
@@ -157,7 +157,7 @@ The tightest bar is the sloped end bar: P = 18.7 kN against 8.20 kN, so the safe
 ```
 sag = Σ N·n·L / (A·E)
     = 8.4 mm (pulled bars) + 3.5 mm (pushed bars)
-    = 11.9 mm  ≤ 25 mm  ✅
+    = 11.9 mm  ≤ 25 mm  
 ```
 
 Example, bar L2–L3: 8210 N × 0.8 × 2000 mm / (120 mm² × 69 000 MPa) = 1.59 mm
