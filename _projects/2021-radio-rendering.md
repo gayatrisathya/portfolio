@@ -4,7 +4,7 @@ title: Ithaca Pedestrian Bridge Truss
 description: A lightweight 12 m aluminium truss footbridge designed to carry 30 kN of pedestrians with a safety factor of 2 while using as little material as possible.
 technologies: [Statics, Method of joints, Unit-load method, Excel]
 featured: true
-image: /assets/images/image1.svg
+image: /assets/images/image1.png
 imagealt: Line drawing of the final bridge truss with its two tube sizes labelled
 ---
 
@@ -19,7 +19,7 @@ imagealt: Line drawing of the final bridge truss with its two tube sizes labelle
 
 ## 2. Initial sketches
 
-![All of the bridge options]({{ "/assets/images/image1.jpg" | relative_url }})
+![All of the bridge options]({{ "/assets/images/image1.png" | relative_url }})
 
 I chose **Option A** because compressed bars can buckle (bend sideways and collapse), and long bars buckle much more easily than short ones. In Option A the long bars are in tension, and a tensile bar cannot buckle.
 
@@ -27,7 +27,7 @@ I chose **Option A** because compressed bars can buckle (bend sideways and colla
 
 ## 3. Dimensioned drawing
 
-![dimentions]({{ "/assets/images/image2.jpg" | relative_url }})
+![dimentions]({{ "/assets/images/image2.png" | relative_url }})
 
 - Dimensions in mm.
 - 6 panels × 2.0 m = 12.0 m span; height 2.5 m.
@@ -37,7 +37,7 @@ I chose **Option A** because compressed bars can buckle (bend sideways and colla
 
 ## 4. Free-body diagram
 
-![fbd]({{ "/assets/images/image3.jpg" | relative_url }})
+![fbd]({{ "/assets/images/image3.png" | relative_url }})
 
 By symmetry each support takes half:
 
